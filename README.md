@@ -42,3 +42,8 @@ The block images in `figgy/images` can be regenerated with
 ```
 python -m figgy.utils.create_img --colormap Pastel1
 ```
+
+License
+=======
+
+Figgy is released under the MIT License, see [LICENSE](LICENSE).

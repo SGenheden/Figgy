@@ -8,9 +8,8 @@ version = "0.0.3"
 description = "Tetris-like game"
 readme = "README.md"
 authors = [{ name = "Samuel Genheden", email = "samuel.genheden@gmail.com" }]
-# GPL version not specified in the original project; replace with e.g.
-# "GPL-3.0-or-later" once decided.
-license = "LicenseRef-GPL"
+license = "MIT"
+license-files = ["LICENSE"]
 # Upper limit in practice is 3.13: pygame has no wheels for newer Pythons yet.
 # See docs/python-upgrade-stage2.md.
 requires-python = ">=3.10"
