@@ -70,7 +70,7 @@ class Block(Actor):
 
 
 class FallFailure(Exception):
-    """ A class to signal a failure to move a falling object downwards"""
+    """A class to signal a failure to move a falling object downwards"""
 
     pass
 
@@ -89,7 +89,7 @@ class FallingObject:
 
     def __init__(self, object_templates, images):
         filename = random.choice(images)
-        name = os.path.splitext(filename)[0]
+        name = os.path.splitext(os.path.basename(filename))[0]
 
         object_ = random.choice(object_templates)
         self._symmetric = self._is_completely_symmetric(object_)
@@ -102,8 +102,7 @@ class FallingObject:
         return self._fallen
 
     def draw(self):
-        """ Draw all blocks on the scene
-        """
+        """Draw all blocks on the scene"""
         if self._hidden:
             return
 
@@ -286,8 +285,7 @@ class Engine:
         self._images = glob.glob(os.path.join(figgy_path, "images", "*.png"))
 
     def draw(self):
-        """ Draw all blocks and falling objects on the scene
-        """
+        """Draw all blocks and falling objects on the scene"""
         if not self.is_running:
             return
 
@@ -296,8 +294,7 @@ class Engine:
         self._current.draw()
 
     def drop(self):
-        """ Drop the currently falling object
-        """
+        """Drop the currently falling object"""
         if not self.is_running or self._is_pausing:
             return
         self._is_dropping = True
@@ -305,15 +302,13 @@ class Engine:
         self._clock.schedule_interval(self._tick, 0.01)
 
     def move_left(self):
-        """ Move the currently falling object to the left
-        """
+        """Move the currently falling object to the left"""
         if not self.is_running or self._is_pausing or self._is_dropping:
             return
         self._current.move_left(self._blocks)
 
     def move_right(self):
-        """ Move the currently falling object to the right
-        """
+        """Move the currently falling object to the right"""
         if not self.is_running or self._is_pausing or self._is_dropping:
             return
         self._current.move_right(self._blocks)
@@ -329,15 +324,13 @@ class Engine:
         self._is_pausing = not self._is_pausing
 
     def rotate(self):
-        """ Rotate the currently falling object
-        """
+        """Rotate the currently falling object"""
         if not self.is_running or self._is_pausing or self._is_dropping:
             return
         self._current.rotate(self._blocks)
 
     def start_game(self):
-        """ Starts a new game
-        """
+        """Starts a new game"""
         self._blocks = {}
         self.is_running = True
         self._is_pausing = False

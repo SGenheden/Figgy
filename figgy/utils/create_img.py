@@ -1,6 +1,6 @@
 import os
 
-import matplotlib.pylab as plt
+import matplotlib.pyplot as plt
 import numpy as np
 
 from figgy.game_logic import Block
@@ -19,6 +19,7 @@ def main(color, name):
     fig.tight_layout()
     this_path = os.path.dirname(os.path.abspath(__file__))
     fig.savefig(os.path.join(this_path, "..", "images", f"{name}.png"), pad_inches=0)
+    plt.close(fig)
 
 
 if __name__ == "__main__":
@@ -40,6 +41,11 @@ if __name__ == "__main__":
 
     if args.colormap:
         cmap = plt.get_cmap(args.colormap)
+        if not hasattr(cmap, "colors"):
+            parser.error(
+                f"colormap {args.colormap!r} is not a listed colormap "
+                "(use one with a fixed set of colors, e.g. Pastel1 or Set2)"
+            )
         for i, color in enumerate(cmap.colors):
             name = f"{args.colormap.lower()}_{i}"
             main(color=list(color), name=name)
