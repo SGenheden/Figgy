@@ -1,0 +1,46 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "Figgy"
+version = "0.0.3"
+description = "Tetris-like game"
+readme = "README.md"
+authors = [{ name = "Samuel Genheden", email = "samuel.genheden@gmail.com" }]
+# GPL version not specified in the original project; replace with e.g.
+# "GPL-3.0-or-later" once decided.
+license = "LicenseRef-GPL"
+# Upper limit in practice is 3.13: pygame has no wheels for newer Pythons yet.
+# See docs/python-upgrade-stage2.md.
+requires-python = ">=3.10"
+dependencies = ["pgzero~=1.2"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Games/Entertainment :: Puzzle Games",
+]
+
+[project.optional-dependencies]
+test = ["pytest", "pytest-cov"]
+# Tools for development: formatting and regenerating the block images
+dev = ["Figgy[test]", "black", "matplotlib", "numpy"]
+
+[project.urls]
+Homepage = "https://github.com/sgenheden/Figgy"
+
+[project.scripts]
+figgy = "figgy.utils.runner:main"
+
+[tool.setuptools.packages.find]
+include = ["figgy*"]
+
+[tool.setuptools.package-data]
+figgy = ["*.json"]
+"figgy.images" = ["*.png"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

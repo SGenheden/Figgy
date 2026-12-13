@@ -1,3 +1,5 @@
+import sys
+
 from figgy.game_logic import Engine, Block
 
 WIDTH = Block.block_size * Engine.scene_width
@@ -26,7 +28,7 @@ def on_key_down():
     elif keyboard.p:
         engine.pause_game()
     elif keyboard.q:
-        exit()
+        sys.exit()
     elif keyboard.left:
         engine.move_left()
     elif keyboard.right:

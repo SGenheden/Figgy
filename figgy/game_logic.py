@@ -89,7 +89,7 @@ class FallingObject:
 
     def __init__(self, object_templates, images):
         filename = random.choice(images)
-        name = os.path.splitext(filename)[0]
+        name = os.path.splitext(os.path.basename(filename))[0]
 
         object_ = random.choice(object_templates)
         self._symmetric = self._is_completely_symmetric(object_)
