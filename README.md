@@ -14,7 +14,7 @@ Figgy needs Python 3.10 – 3.13. (Newer Pythons are not supported yet, see
 To install this tool, clone or download the git repository. Change to the downloaded directory and install the software with
 
 ```
-pip install .
+pip install https://github.com/SGenheden/Figgy/archive/v0.0.2.tar.gz
 ```
 
 Examples
@@ -28,22 +28,3 @@ Press ``n`` to start playing. Use the arrow keys to move (left/right), rotate (u
 and drop (down) the falling piece, ``p`` to pause and ``q`` to quit.
 
 Development
-===========
-
-Install the package together with the test and development tools, and run the tests:
-
-```
-pip install -e ".[dev]"
-pytest --cov=figgy
-```
-
-The block images in `figgy/images` can be regenerated with
-
-```
-python -m figgy.utils.create_img --colormap Pastel1
-```
-
-License
-=======
-
-Figgy is released under the MIT License, see [LICENSE](LICENSE).
